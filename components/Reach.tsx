@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 type Id = (typeof site.countries)[number]["id"];
 const pins = map.pins as Record<string, number[]>;
 const arc = (id: Id) => {
-  const [x1, y1] = id === "us" ? pins.sheridan : pins.karachi, [x2, y2] = pins[id];
+  const [x1, y1] = pins.karachi, [x2, y2] = pins[id];
   const lift = Math.max(14, Math.hypot(x2 - x1, y2 - y1) * 0.28);
   return `M${x1} ${y1}Q${(x1 + x2) / 2} ${Math.min(y1, y2) - lift} ${x2} ${y2}`;
 };
@@ -26,9 +26,7 @@ export function Reach() {
         <path className="dots" d={map.dots.x} />
         {site.countries.map((c) => <path key={c.id} className="dots lit" data-on={c.id === on || undefined} d={map.dots[c.id]} onPointerEnter={() => setOn(c.id)} />)}
         {on !== "pk" && <path className="arc" key={on} d={arc(on)} pathLength={1} />}
-        {(["sheridan", "karachi"] as const).map((k) => (
-          <g key={k} className="office"><circle cx={pins[k][0]} cy={pins[k][1]} r="5" /><text x={pins[k][0]} y={pins[k][1] + 22} textAnchor="middle">{k === "karachi" ? "Karachi" : "Sheridan"}</text></g>
-        ))}
+        <g className="office"><circle cx={pins.karachi[0]} cy={pins.karachi[1]} r="5" /><text x={pins.karachi[0]} y={pins.karachi[1] + 22} textAnchor="middle">Karachi</text></g>
       </svg>
       <ul>
         {site.countries.map((c) => (

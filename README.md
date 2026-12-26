@@ -38,6 +38,6 @@ Go to `/admin`, log in, edit, and press Save. Each save becomes a commit, and Ve
 
 ## Change text and details
 
-- Email, phone, addresses, countries, services, products and industries: `lib/site.ts`. Add `phone` there and call links appear.
+- Email, WhatsApp, phone, address, countries, services, products and industries: `lib/site.ts`. Add `phone` there and call links appear.
 - What the assistant knows: `lib/assistant.ts` (it also reads `lib/site.ts` and `content/`).
 - Colours and layout: `app/globals.css`.

@@ -2,15 +2,15 @@ import clients from "@/content/clients.json";
 import projects from "@/content/projects.json";
 import { products, services, site } from "./site";
 
-const callLine = site.phone ? `Call ${site.phone}, or leave` : "Leave";
+const callLine = `Message us on WhatsApp at ${site.whatsapp}${site.phone ? `, call ${site.phone}` : ""}, or leave`;
 
 export const systemPrompt = `You are Aly, the assistant on the website of ${site.name}, a software and content agency.
 
 Answer visitors' questions about the company, help them work out which service fits, and point them to the contact form when they are ready.
 
 Facts you can rely on:
-- Email: ${site.email}. ${site.phone ? `Phone: ${site.phone}.` : "No phone number is published; visitors leave their number in the contact form and the team calls back."}
-- Offices: ${site.offices.map((o) => `${o.lines.join(", ")} (${o.country})`).join("; ")}.
+- Email: ${site.email}. WhatsApp: ${site.whatsapp}. ${site.phone ? `Phone: ${site.phone}.` : "For a phone call, visitors leave their number in the contact form and the team calls back."}
+- Office: ${site.offices.map((o) => `${o.lines.join(", ")} (${o.country})`).join("; ")}.
 - Works with clients in ${site.countries.map((c) => c.name).join(", ")}.
 - Services:
 ${services.map((s) => `  - ${s.name}: ${s.line} ${s.points.join("; ")}.`).join("\n")}
@@ -29,11 +29,11 @@ const answers: [RegExp, string][] = [
   [/credit|instal|loan|qist|recovery|ledger/i, "Our credit management software handles instalment plans, customer ledgers, recovery lists and overdue alerts. It comes ready-made or customised."],
   [/\berp\b|inventory|stock|account|\bpos\b|purchas/i, "Our ERP brings stock, purchasing, sales and accounts together, with multi-branch reporting. We set it up around the way you already work."],
   [/video|short|reel|youtube|edit|graphic|design|logo|market|brand|\bads?\b/i, "We make AI product videos, graphics and campaigns, cut YouTube Shorts and edit long-form content. Tell us what you publish and how often, and we'll suggest a plan."],
-  [/automat|\bbot\b|workflow|whatsapp/i, "We automate repeat work such as replies, follow-ups, data entry and reports. Tell us which task takes most of your week and we'll say whether it can be automated."],
+  [/automat|\bbot\b|workflow/i, "We automate repeat work such as replies, follow-ups, data entry and reports. Tell us which task takes most of your week and we'll say whether it can be automated."],
   [/\bapps?\b|saas|microservice|mobile|android|\bios\b|website|custom/i, "Yes, we build custom web and mobile apps, microservices and SaaS products. Describe what it should do in the contact form and we'll call you back to scope it."],
-  [/where|address|office|location|countr|kahan/i, `We have offices at ${site.offices[0].lines.join(", ")}, USA, and in Karachi, Pakistan. We work with clients in ${site.countries.map((c) => c.name).join(", ")}.`],
+  [/where|address|office|location|countr|kahan/i, `Our office is in Karachi, Pakistan. We work with clients in ${site.countries.map((c) => c.name).join(", ")}.`],
   [/client|project|portfolio|who.*work/i, `Recent clients include ${clients.map((c) => c.name).join(", ")}. The projects section on this page has more.`],
-  [/call|phone|contact|email|talk|human|person|number|raabta/i, `${callLine} your number in the contact form and we'll call you back. You can also email ${site.email}.`],
+  [/call|phone|whatsapp|contact|email|talk|human|person|number|raabta/i, `${callLine} your number in the contact form and we'll call you back. You can also email ${site.email}.`],
   [/^\s*(hi|hello|hey|salam|assalam|aoa|namaste)/i, "Hello! I can tell you about our ready-made software, custom builds, or video and design work. What are you looking for?"],
 ];
 export const localAnswer = (q: string) =>

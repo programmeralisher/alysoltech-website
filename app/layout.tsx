@@ -5,7 +5,7 @@ import "./globals.css";
 import { LogoDefs } from "@/components/Logo";
 import { siteUrl } from "@/lib/site";
 
-const description = "ERP, school and credit management software, custom apps and SaaS, AI automation, and video and design work. Offices in Sheridan, Wyoming and Karachi.";
+const description = "ERP, school and credit management software, custom apps and SaaS, AI automation, and video and design work. Based in Karachi, Pakistan.";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Alysoltech: software, apps and AI video", template: "%s | Alysoltech" },

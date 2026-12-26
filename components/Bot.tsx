@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { Mark } from "./Logo";
+import { WhatsApp } from "./WhatsApp";
 
 type Msg = { role: "user" | "assistant"; content: string };
 const hello = "Hi, I'm Aly, the automated assistant here. Ask me about our software, custom builds or video work.";
@@ -65,6 +66,7 @@ export function Bot() {
           </form>
         </section>
       )}
+      <WhatsApp className="wa" label="WhatsApp" />
       <button ref={opener} className="bot-open" aria-expanded={open} onClick={() => setOpen(!open)}><Mark /><span>Ask Aly</span></button>
     </div>
   );

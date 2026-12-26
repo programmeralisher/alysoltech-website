@@ -9,6 +9,7 @@ import { Nav } from "@/components/Nav";
 import { Orbit } from "@/components/Orbit";
 import { Projects } from "@/components/Projects";
 import { Reach } from "@/components/Reach";
+import { WhatsApp } from "@/components/WhatsApp";
 import { Workbench } from "@/components/Workbench";
 import type { Project, Review } from "@/lib/content";
 import { industries, site } from "@/lib/site";
@@ -53,7 +54,7 @@ export default function Home() {
           <Projects items={projects} />
         </section>
         <section className="band ink" id="reach">
-          <h2>Working across five countries, from two offices</h2>
+          <h2>Working across five countries, from Karachi</h2>
           <Reach />
         </section>
         <section className="band" id="reviews">
@@ -85,9 +86,10 @@ export default function Home() {
           <div className="contact">
             <div>
               <h2>Tell us what you need</h2>
-              <p className="lead">Leave a phone number if you'd rather talk. We'll call you back.</p>
+              <p className="lead">Message us on WhatsApp, or leave a phone number and we'll call you back.</p>
               <p className="big-mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
               {site.phone && <p className="big-mail"><a href={`tel:${(site.phone as string).replace(/[^+\d]/g, "")}`}>{site.phone}</a></p>}
+              <WhatsApp className="btn wa-btn" label={`WhatsApp ${site.whatsapp}`} />
               <div className="offices">{site.offices.map((o) => <address key={o.city}><b>{o.country}</b>{o.lines.map((l) => <span key={l}>{l}</span>)}</address>)}</div>
             </div>
             <ContactForm />

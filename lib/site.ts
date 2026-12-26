@@ -4,9 +4,10 @@ export const site = {
   email: "alysoltech@gmail.com",
   /** Add a number in international format, e.g. "+92 300 0000000", and call buttons appear across the site. */
   phone: "",
+  /** International format. */
+  whatsapp: "+92 370 3230997",
   offices: [
-    { city: "Sheridan", country: "United States", lines: ["30 N Gould St Ste R", "Sheridan, WY 89821"], tz: "America/Denver" },
-    { city: "Karachi", country: "Pakistan", lines: ["Karachi", "Pakistan"], tz: "Asia/Karachi" },
+    { city: "Karachi", country: "Pakistan", lines: ["Karachi"], tz: "Asia/Karachi" },
   ],
   countries: [
     { id: "pk", name: "Pakistan", tz: "Asia/Karachi" },
@@ -16,6 +17,8 @@ export const site = {
     { id: "us", name: "United States", tz: "America/New_York" },
   ],
 } as const;
+
+export const whatsappUrl = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello Alysoltech, I found you through your website.")}`;
 
 export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
