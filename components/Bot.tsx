@@ -8,11 +8,24 @@ type Msg = { role: "user" | "assistant"; content: string };
 const hello = "Hi, I'm Aly, the automated assistant here. Ask me about our software, custom builds or video work.";
 const starters = ["What does the school software do?", "Can you build a custom app?", "How do I get a price?", "Do you edit YouTube Shorts?"];
 
+function Robot() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 7V3.5" stroke="#fff" strokeWidth="2" strokeLinecap="round" /><circle cx="16" cy="3.5" r="2" fill="#00b4ff" />
+      <rect x="1.5" y="13" width="4" height="8" rx="2" fill="#00b4ff" /><rect x="26.5" y="13" width="4" height="8" rx="2" fill="#00b4ff" />
+      <rect x="4" y="7" width="24" height="20" rx="7" fill="#fff" /><rect x="7" y="11" width="18" height="9" rx="4.5" fill="#0a0820" />
+      <circle cx="12" cy="15.5" r="2" fill="#00b4ff" /><circle cx="20" cy="15.5" r="2" fill="#00b4ff" />
+      <path d="M13 23.5h6" stroke="#0a0820" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function Bot() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [seen, setSeen] = useState(false);
   const log = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null), opener = useRef<HTMLButtonElement>(null);
   const abort = useRef<AbortController | null>(null);
 
@@ -67,7 +80,7 @@ export function Bot() {
         </section>
       )}
       <WhatsApp className="wa" label="WhatsApp" />
-      <button ref={opener} className="bot-open" aria-expanded={open} onClick={() => setOpen(!open)}><Mark /><span>Ask Aly</span></button>
+      <button ref={opener} className="bot-open" aria-expanded={open} onClick={() => { setOpen(!open); setSeen(true); }}><Robot />{!seen && <i className="dot" />}<span>Ask Aly</span></button>
     </div>
   );
 }
