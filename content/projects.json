@@ -1,0 +1,67 @@
+[
+  {
+    "id": "school-management-system",
+    "title": "School management system",
+    "client": "10+ clients",
+    "category": "School",
+    "country": "Pakistan",
+    "year": "",
+    "summary": "One system for admissions, attendance, fees and results, now used by more than ten clients.",
+    "result": "In use by 10+ clients",
+    "image": "",
+    "link": "",
+    "status": "published"
+  },
+  {
+    "id": "erp-system",
+    "title": "ERP system",
+    "client": "ERP clients",
+    "category": "ERP",
+    "country": "Pakistan",
+    "year": "",
+    "summary": "Stock, purchasing, sales and accounts in one place, set up around how each business already works.",
+    "result": "Satisfied ERP customers",
+    "image": "",
+    "link": "",
+    "status": "published"
+  },
+  {
+    "id": "chase-value",
+    "title": "Chase Value",
+    "client": "Chase Value",
+    "category": "Client",
+    "country": "Pakistan",
+    "year": "",
+    "summary": "Recent retail client. The full case study is being written.",
+    "result": "",
+    "image": "",
+    "link": "",
+    "status": "published"
+  },
+  {
+    "id": "allied-school",
+    "title": "Allied School & Systems",
+    "client": "Allied School & Systems",
+    "category": "Client",
+    "country": "Pakistan",
+    "year": "",
+    "summary": "Recent education client. The full case study is being written.",
+    "result": "",
+    "image": "",
+    "link": "",
+    "status": "published"
+  },
+  {
+    "id": "al-madina-restaurant",
+    "title": "Al Madina Restaurant",
+    "client": "Al Madina Restaurant",
+    "category": "Client",
+    "country": "Pakistan",
+    "year": "",
+    "summary": "Recent food and beverage client. The full case study is being written.",
+    "result": "",
+    "image": "",
+    "link": "",
+    "status": "published"
+  }
+]

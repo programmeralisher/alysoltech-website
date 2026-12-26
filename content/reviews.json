@@ -1,0 +1,5 @@
+[
+  { "id": "sample-1", "name": "Client name", "role": "Principal, school", "country": "Pakistan", "rating": 5, "text": "Sample text. A real review of the school system goes here: what was slow before, and what changed after.", "status": "sample" },
+  { "id": "sample-2", "name": "Client name", "role": "Owner, trading company", "country": "UAE", "rating": 5, "text": "Sample text. A real review of the ERP goes here, ideally with one number the client is happy to share.", "status": "sample" },
+  { "id": "sample-3", "name": "Client name", "role": "Marketing lead", "country": "United Kingdom", "rating": 5, "text": "Sample text. A real review of video or design work goes here.", "status": "sample" }
+]
